@@ -42,9 +42,12 @@ class MusicRecommender:
 
 
 # ------------------- STREAMLIT DASHBOARD -------------------
-
-st.set_page_config(layout="wide")
-st.title("🎵 Music Recommendation Dashboard")
+st.set_page_config(
+    page_title="TuneFinder",
+    page_icon="🎵",
+    layout="wide"
+)
+st.title("🎵 TuneFinder")
 
 # Load recommender
 recommender = MusicRecommender()
@@ -101,7 +104,7 @@ if st.sidebar.button("Generate Recommendations"):
     # Plot clusters with genres instead of numbers
     fig = px.scatter(
         df, x="x", y="y",
-        color="cluster_name",  
+        color="cluster_name",
         hover_data=["filename", "cluster_name"],
         symbol="highlight",
         size=df["highlight"].apply(lambda x: 12 if x != "Other" else 6),
